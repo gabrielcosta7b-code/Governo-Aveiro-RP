@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Segurança Social & Governo | Emergency Hamburg RP</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            background-color: #f4f6f9;
+            color: #333;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Menu Lateral */
+        .sidebar {
+            width: 260px;
+            background-color: #1e293b;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .sidebar h2 {
+            font-size: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+            color: #38bdf8;
+            border-bottom: 2px solid #334155;
+            padding-bottom: 15px;
+        }
+
+        .sidebar button {
+            background: none;
+            border: none;
+            color: #cbd5e1;
+            padding: 12px 15px;
+            text-align: left;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            transition: 0.3s;
+        }
+
+        .sidebar button:hover, .sidebar button.active {
+            background-color: #38bdf8;
+            color: #1e293b;
+            font-weight: bold;
+        }
+
+        /* Conteúdo Principal */
+        .main-content {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        .section {
+            display: none;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #1e293b;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+        }
+
+        /* Formulários e Elementos */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #475569;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: none;
+            height: 100px;
+        }
+
+        button.btn {
+            background-color: #10b981;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button.btn:hover {
+            background-color: #059669;
+        }
+
+        /* Cartão de Cidadão Virtual */
+        .id-card {
+            width: 350px;
+            height: 200px;
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            color: white;
+            border-radius: 12px;
+            padding: 20px;
+            position: relative;
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+            margin-top: 20px;
+        }
+
+        .id-card h4 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            padding-bottom: 5px;
+        }
+
+        .id-card-photo {
+            width: 70px;
+            height: 80px;
+            background-color: #e2e8f0;
+            float: left;
+            margin-right: 15px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+            font-size: 10px;
+        }
+
+        .id-card-details p {
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        /* Tabelas de Multas/Contas */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: #64748b;
+        }
+
+        .badge-danger {
+            background-color: #fee2e2;
+            color: #991b1b;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Menu Lateral -->
+    <div class="sidebar">
+        <h2>Governo Hamburg</h2>
+        <button class="nav-btn active" onclick="openSection('id-section', this)">Cartão de Identidade</button>
+        <button class="nav-btn" onclick="openSection('multas-section', this)">Multas Pendentes</button>
+        <button class="nav-btn" onclick="openSection('hospital-section', this)">Contas Hospitalares</button>
+        <button class="nav-btn" onclick="openSection('governo-section', this)">Assuntos Governamentais</button>
+    </div>
+
+    <!-- Conteúdo Principal -->
+    <div class="main-content">
+
+        <!-- Secção 1: Cartão de Identidade -->
+        <div id="id-section" class="section active">
+            <h3>Registo de Cidadão</h3>
+            <div class="form-group">
+                <label>Nome Completo (Roblox):</label>
+                <input type="text" id="input-name" placeholder="Ex: Joao_Silva">
+            </div>
+            <div class="form-group">
+                <label>Data de Nascimento:</label>
+                <input type="date" id="input-date">
+            </div>
+            <div class="form-group">
+                <label>Profissão Principal:</label>
+                <select id="input-job">
+                    <option value="Cidadão">Cidadão / Desempregado</option>
+                    <option value="Polícia">Polícia (Polizei)</option>
+                    <option value="Médico">Médico / Paramédico (Sanitäter)</option>
+                    <option value="Bombeiro">Bombeiro (Feuerwehr)</option>
+                    <option value="Mecânico">Mecânico</option>
+                </select>
+            </div>
+            <button class="btn" onclick="gerarCartao()">Gerar e Enviar Cartão</button>
+
+            <!-- Visualização do Cartão -->
+            <div class="id-card" id="preview-card" style="display:none;">
+                <h4>República de Hamburg - ID</h4>
+                <div class="id-card-photo">FOTO</div>
+                <div class="id-card-details">
+                    <p><strong>Nome:</strong> <span id="card-name">---</span></p>
+                    <p><strong>Nasc.:</strong> <span id="card-date">---</span></p>
+                    <p><strong>Profissão:</strong> <span id="card-job">---</span></p>
+                    <p style="margin-top: 10px; font-size: 11px; color: #93c5fd;">ENVIADO PARA O SISTEMA</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Secção 2: Multas Pendentes -->
+        <div id="multas-section" class="section">
+            <h3>Multas Rodoviárias e Criminais</h3>
+            <p>Insere o teu nome para procurar infrações registadas pela polícia de Hamburg.</p>
+            <div class="form-group" style="margin-top: 15px; display: flex; gap: 10px;">
+                <input type="text" id="search-multas-name" placeholder="Procurar por Nome do Usuário...">
+                <button class="btn" style="background-color: #3b82f6;">Procurar</button>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Infração</th>
+                        <th>Valor</th>
+                        <th>Estado</th>
+                        <th>Ação</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Excesso de Velocidade (Zona Urbana)</td>
+                        <td>550€</td>
+                        <td><span class="badge-danger">Não Paga</span></td>
+                        <td><button class="btn" style="padding: 5px 10px; font-size: 12px;" onclick="pagarTaxa('Multa: Excesso de Velocidade', '550€')">Pagar</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Secção 3: Contas Hospitalares -->
+        <div id="hospital-section" class="section">
+            <h3>Contas do Hospital (Cuidados Médicos)</h3>
+            <p>Faturas pendentes relativas a tratamentos médicos.</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Serviço Médico</th>
+                        <th>Custo</th>
+                        <th>Ação</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Tratamento de Emergência (Reanimação)</td>
+                        <td>1,200€</td>
+                        <td><button class="btn" style="padding: 5px 10px; font-size: 12px;" onclick="pagarTaxa('Fatura Hospitalar: Reanimação', '1,200€')">Pagar Fatura</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Secção 4: Assuntos Governamentais -->
+        <div id="governo-section" class="section">
+            <h3>Suporte ao Cidadão & Burocracia</h3>
+            <p>Envia requerimentos oficiais ao Governo.</p>
+            <div class="form-group" style="margin-top: 15px;">
+                <label>O teu Nome (Roblox):</label>
+                <input type="text" id="gov-name" placeholder="Ex: Joao_Silva">
+            </div>
+            <div class="form-group">
+                <label>Tipo de Requerimento:</label>
+                <select id="gov-type">
